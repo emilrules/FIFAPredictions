@@ -1,0 +1,25 @@
+# Python environment and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Raw and cached datasets (prevent committing large files)
+data/raw/
+data/cache/
+data/predictions/
+
+# Model checkpoints and serialized weights
+*.model
+*.jsonl
+*.db
+*.sqlite
+
+# IDEs and configuration files
+.vscode/
+.idea/
+.DS_Store

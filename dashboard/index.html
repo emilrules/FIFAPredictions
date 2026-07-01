@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 FIFA World Cup 2026 Prediction Dashboard</title>
+    <!-- Modern typography from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-tertiary: #1a2236;
+            --accent-primary: #3b82f6;
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+            --accent-warning: #f59e0b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: rgba(255, 255, 255, 0.06);
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-badge {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--accent-success);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Dashboard Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Match View Components */
+        .live-match-box {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-tertiary);
+            padding: 20px;
+            border-radius: var(--radius);
+        }
+
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .team-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .score {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        /* Probability Bar Chart */
+        .prob-bar-container {
+            display: flex;
+            height: 32px;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: var(--bg-tertiary);
+            margin: 12px 0;
+        }
+
+        .prob-segment {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            transition: width 0.5s ease;
+        }
+
+        .prob-home { background-color: var(--accent-primary); }
+        .prob-draw { background-color: #4b5563; }
+        .prob-away { background-color: var(--accent-warning); }
+
+        .legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Timeline and commentary logs */
+        .timeline {
+            margin-top: 16px;
+            border-left: 2px solid var(--border);
+            padding-left: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .timeline-item {
+            font-size: 14px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .timeline-min {
+            font-family: var(--font-mono);
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Ledgers list */
+        .ledger-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .btn-live {
+            background-color: var(--accent-primary);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-live:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏆 FIFA World Cup 2026 Prediction Engine</h1>
+        <div class="status-badge">● Engine Online</div>
+    </header>
+
+    <div class="grid">
+        <!-- Live Match center -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">⚽ Match Center (Live Stream simulation)</div>
+                <button class="btn-live" onclick="startLiveStream()">Start Telemetry</button>
+            </div>
+            
+            <div class="live-match-box">
+                <div class="scoreboard">
+                    <div class="team">
+                        <span class="team-name">🇧🇷 Brazil</span>
+                    </div>
+                    <div class="score" id="match-score">1 - 1</div>
+                    <div class="team">
+                        <span class="team-name">Serb 🇷🇸</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="margin-bottom: 8px; font-size: 14px; color: var(--text-secondary);">Real-time Probability Updates</h4>
+                    <div class="prob-bar-container">
+                        <div class="prob-segment prob-home" id="bar-home" style="width: 62%;">62%</div>
+                        <div class="prob-segment prob-draw" id="bar-draw" style="width: 22%;">22%</div>
+                        <div class="prob-segment prob-away" id="bar-away" style="width: 16%;">16%</div>
+                    </div>
+                    <div class="legend">
+                        <span>Brazil Win (<span id="lbl-home">62%</span>)</span>
+                        <span>Draw (<span id="lbl-draw">22%</span>)</span>
+                        <span>Serbia Win (<span id="lbl-away">16%</span>)</span>
+                    </div>
+                </div>
+
+                <div class="card-title" style="margin-top: 12px; font-size: 15px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">Live Timeline & Commentary</div>
+                <div class="timeline" id="match-timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-min">0'</span>
+                        <span>Match Kickoff!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Predictions Ledger -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📊 Historical Model Predictions Ledger</div>
+            </div>
+            <div id="predictions-list">
+                <div class="ledger-row">
+                    <span>Loading past predictions...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fetch static predictions ledger on load
+        async function fetchLedger() {
+            try {
+                const res = await fetch('/api/predictions');
+                const data = await res.json();
+                const list = document.getElementById('predictions-list');
+                list.innerHTML = '';
+                
+                data.data.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'ledger-row';
+                    row.innerHTML = `
+                        <span><strong>${item.home_team} vs ${item.away_team}</strong> (Outcome: ${item.actual})</span>
+                        <span style="font-family: var(--font-mono); color: var(--accent-success);">Score: ${item.score}</span>
+                    `;
+                    list.appendChild(row);
+                });
+            } catch(e) {
+                console.error("Ledger fetch failed:", e);
+            }
+        }
+
+        // Start Live Telemetry SSE stream
+        function startLiveStream() {
+            const timeline = document.getElementById('match-timeline');
+            timeline.innerHTML = '<div class="timeline-item"><span class="timeline-min">0\'</span><span>Connecting to live match telemetry stream...</span></div>';
+
+            const evtSource = new EventSource('/api/live/WC2026-GS-A3/stream');
+            
+            evtSource.addEventListener('probability_update', (e) => {
+                const data = JSON.parse(e.data);
+                
+                // Update score string based on goal events
+                const scoreBox = document.getElementById('match-score');
+                if (data.minute >= 85) {
+                    scoreBox.innerText = "1 - 1";
+                } else if (data.minute >= 34) {
+                    scoreBox.innerText = "1 - 0";
+                } else {
+                    scoreBox.innerText = "0 - 0";
+                }
+
+                // Update probabilities
+                const h_percent = Math.round(data.home_win * 100);
+                const d_percent = Math.round(data.draw * 100);
+                const a_percent = Math.round(data.away_win * 100);
+
+                document.getElementById('bar-home').style.width = `${h_percent}%`;
+                document.getElementById('bar-home').innerText = `${h_percent}%`;
+                document.getElementById('lbl-home').innerText = `${h_percent}%`;
+
+                document.getElementById('bar-draw').style.width = `${d_percent}%`;
+                document.getElementById('bar-draw').innerText = `${d_percent}%`;
+                document.getElementById('lbl-draw').innerText = `${d_percent}%`;
+
+                document.getElementById('bar-away').style.width = `${a_percent}%`;
+                document.getElementById('bar-away').innerText = `${a_percent}%`;
+                document.getElementById('lbl-away').innerText = `${a_percent}%`;
+
+                // Add to timeline
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                item.innerHTML = `<span class="timeline-min">${data.minute}'</span><span>${data.last_event}</span>`;
+                timeline.appendChild(item);
+                timeline.scrollTop = timeline.scrollHeight;
+
+                if (data.minute >= 85) {
+                    // Simulated end of stream
+                    evtSource.close();
+                }
+            });
+        }
+
+        // On Page Load
+        fetchLedger();
+    </script>
+</body>
+</html>

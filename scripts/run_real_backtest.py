@@ -23,12 +23,12 @@ def main():
     df = df.filter(pl.col("home_score").is_not_null() & pl.col("away_score").is_not_null())
     print(f"Loaded {df.height} matches in total.")
 
-    # Filter to modern matches (e.g., from 2018 onwards) for faster fitting and relevance
-    df = df.filter(pl.col("date").str.to_date() >= pl.date(2018, 1, 1))
+    # Filter to modern matches (e.g., from 2025 onwards) for faster fitting and relevance
+    df = df.filter(pl.col("date").str.to_date() >= pl.date(2025, 6, 1))
     
     # Sort matches chronologically
     df = df.sort("date")
-    print(f"Filtered to {df.height} matches from 2018-01-01 onwards.")
+    print(f"Filtered to {df.height} matches from 2025-06-01 onwards.")
 
     # Map columns to matches list of dicts
     matches = []
@@ -54,12 +54,12 @@ def main():
     elo = EloModel()
     dc = DixonColesModel()
 
-    # We will backtest on the last 200 matches (e.g. recent 2026 qualifiers and friendly fixtures)
+    # We will backtest on the last 20 matches
     total_len = len(matches)
-    start_idx = total_len - 200
+    start_idx = total_len - 20
     
-    print(f"Running walk-forward backtest (starting at match {start_idx} out of {total_len}, step size 20)...")
-    results = run_walk_forward_backtest(matches, start_index=start_idx, step_size=20, elo_model=elo, dc_model=dc)
+    print(f"Running walk-forward backtest (starting at match {start_idx} out of {total_len}, step size 5)...")
+    results = run_walk_forward_backtest(matches, start_index=start_idx, step_size=5, elo_model=elo, dc_model=dc)
 
     print("\nReal Backtest Complete!")
     print("---------------------------------")
