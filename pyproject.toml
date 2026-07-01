@@ -1,0 +1,29 @@
+[project]
+name = "fifa-predictions"
+version = "0.1.0"
+description = "AI-powered FIFA World Cup 2026 Prediction System with live Bayesian updating and self-improving feedback loops"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "httpx>=0.27.0",
+    "polars>=1.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+    "xgboost>=2.1.0",
+    "pydantic>=2.8.0",
+    "apscheduler>=3.10.0",
+    "python-dotenv>=1.0.0",
+    "jinja2>=3.1.0",
+    "aiofiles>=24.1.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+timesfm = ["timesfm>=1.2.0"]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0", "ruff>=0.5.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
